@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Tech Blog</title>
+<style>
+body{font-family:Arial, sans-serif;margin:0;background:#f4f4f4}
+header{background:#111;color:#fff;padding:20px;text-align:center}
+nav{background:#333;padding:10px;text-align:center}
+nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
+.container{max-width:900px;margin:auto;padding:20px}
+.post{background:white;margin-bottom:20px;padding:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.editor{background:white;padding:20px;border-radius:10px;margin-bottom:20px}
+input, textarea{width:100%;padding:10px;margin-top:10px;margin-bottom:10px}
+button{padding:10px 15px;border:none;background:#111;color:white;border-radius:6px;cursor:pointer}
+footer{background:#111;color:white;text-align:center;padding:15px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ Flash Tech Blog</h1>
+<p>Tech | Study | Tips</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#editor">Write Blog</a>
+</nav>
+
+<div class="container">
+
+<div class="editor" id="editor">
+<h2>Write New Blog</h2>
+<input type="text" id="title" placeholder="Blog title">
+<textarea id="content" rows="6" placeholder="Write your blog here..."></textarea>
+<button onclick="addPost()">Publish Blog</button>
+</div>
+
+<div id="posts">
+<div class="post">
+<h2>Welcome to Flash Blog</h2>
+<p>This is your first blog post. You can write new blogs using the editor above.</p>
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Flash Tech Blog</p>
+</footer>
+
+<script>
+function addPost(){
+let title=document.getElementById('title').value;
+let content=document.getElementById('content').value;
+
+if(title=="" || content==""){
+alert("Please write title and content");
+return;
+}
+
+let post=document.createElement('div');
+post.className='post';
+post.innerHTML='<h2>'+title+'</h2><p>'+content+'</p>';
+
+let posts=document.getElementById('posts');
+posts.prepend(post);
+
+document.getElementById('title').value="";
+document.getElementById('content').value="";
+}
+</script>
+
+</body>
+</html>
